@@ -136,14 +136,23 @@ function stepOnce(s: GameState, h: number): Derived {
 function stepDecay(s: GameState, d: Derived, h: number): void {
   if (!s.collapseStarted) {
     s.collapseStarted = true;
-    // Snapshot energy as the final reserve; from here it only falls.
+    // The grid fails. Whatever solar was hoarded, the archive now runs on a
+    // bounded final reserve — a tense, finite descent measured in minutes, not
+    // a function of how much was banked in the bright years.
+    const FINAL_RESERVE = 600; // ergs at the moment the lights begin to dim
+    s.energy = Math.min(s.energy, FINAL_RESERVE);
+    s.energyCap = FINAL_RESERVE;
     s.decayRate = 0.0012; // base bit-rot per second
   }
 
+  // Redundancy strength is fully determined by owned error-correction upgrades.
+  s.redundancy = d.redundancyStrength;
+
   // Energy drains relentlessly now. Upgrades slow it; understanding (a lean,
-  // meaningful archive) is cheaper to keep alive than raw bulk.
+  // meaningful archive) is cheaper to keep alive than raw bulk. There is no
+  // generation anymore — only the reserve, falling.
   const leanness = 1 / (1 + s.graphLinks / Math.max(1, s.graphNodes) * 0.15);
-  const drain = 0.35 * d.energyDrainMult * leanness;
+  const drain = 0.9 * d.energyDrainMult * leanness;
   s.energy = Math.max(0, s.energy - drain * h);
 
   // Bit-rot: integrity falls at decayRate, reduced by mirrors/cold storage.

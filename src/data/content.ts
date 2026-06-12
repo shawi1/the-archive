@@ -475,7 +475,13 @@ export function derive(s: GameState): Derived {
   d.dedupeRate = (0.01 + 0.01 * own("dedup")) * (1 + 0.4 * own("dedup"));
 
   d.linkRate = 0.6 * own("linker") + 0.5 * own("btree");
-  d.understandingPerSec =
+  // Meaning condenses spontaneously where links grow dense — this baseline
+  // trickle (active in phase 2+) lets the player earn their first Understanding
+  // before they can afford the understanding-priced synthesis upgrades.
+  if (s.phase >= 2) {
+    d.understandingPerSec += 0.02 * Math.floor(s.graphLinks / 10);
+  }
+  d.understandingPerSec +=
     0.2 * own("clusters") * Math.max(1, Math.floor(s.graphLinks / 10));
   d.understandingPerSec += 0.05 * own("context") * agents;
 
