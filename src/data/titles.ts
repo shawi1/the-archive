@@ -1,0 +1,61 @@
+// Evocative catalog-card titles. Drawn from when cards are minted and when
+// the ending decides what survived vs. was lost. Deliberately spanning the
+// whole of human record — mundane, sublime, and intimate — so loss stings.
+
+export const CARD_TITLES: string[] = [
+  "A child's first alphabet primer",
+  "The collected letters of two lovers, 1944",
+  "Treatise on the conservation of momentum",
+  "Recipe for bread, handwritten, water-stained",
+  "Field recordings of a now-silent forest",
+  "The last census of a drowned city",
+  "Lullabies in a language with no speakers left",
+  "Schematics for a bridge that still stands",
+  "A dictionary of a dialect spoken by nine people",
+  "Photographs of a total eclipse, 2017",
+  "The proof of an unimportant but beautiful theorem",
+  "Tax records of a grain merchant, 1623",
+  "A grandmother's remedy for fever",
+  "The migratory paths of vanished whales",
+  "Sheet music for an instrument no one can play",
+  "Notes toward a novel never finished",
+  "The boiling point of water at every altitude",
+  "A map of constellations as seen from a lost latitude",
+  "Instructions for tying forty knots",
+  "The diary of a lighthouse keeper",
+  "Blueprints of the first printing press",
+  "A catalogue of butterflies, pinned and named",
+  "The grammar of politeness in a courtly tongue",
+  "Tide tables for a harbor since silted shut",
+  "A surgeon's careful sketches of the human hand",
+  "Folk tales told to frighten children into bed",
+  "The chemistry of glass, and how to color it",
+  "A ledger of every ship that left one port",
+  "Songs sung while planting rice",
+  "The argument that the earth goes round the sun",
+  "A herbarium of medicinal plants, pressed flat",
+  "Plans for a garden that was never planted",
+  "The names of every street in a razed quarter",
+  "A treatise on grief, written by a physician",
+  "The exact shade of a pigment now forgotten",
+  "Measurements of a coastline before the sea rose",
+  "A child's drawing of a house and a sun",
+  "The mathematics of a falling leaf",
+  "Prayers in seventeen scripts",
+  "How to read the weather from the clouds",
+  "The last interview with the last fluent speaker",
+  "An atlas of rivers, some of which still run",
+  "Methods for preserving meat through winter",
+  "The orbital tables of a comet, due to return",
+  "A wedding photograph, names written on the back",
+  "Designs for a clock that loses a second a century",
+  "The vocabulary of a trade now done by machines",
+  "Letters never sent, found in a desk",
+  "A treatise on why we tell stories",
+  "The frequency of a tone that calms infants",
+];
+
+/** Deterministic-ish pick used by the renderer for card faces. */
+export function pickTitle(seed: number): string {
+  return CARD_TITLES[Math.abs(Math.floor(seed)) % CARD_TITLES.length];
+}
